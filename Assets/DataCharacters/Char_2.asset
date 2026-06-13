@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8ad6c13a74c55340b364b0017d5e777, type: 3}
+  m_Name: Char_2
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  characterName: Archer
+  price: 50
+  characterPrefab: {fileID: 2738480042044275948, guid: 2bff34c7cc3aa8d4bb0527b51cf364e4, type: 3}
+  characterIcon: {fileID: 4723107735738678597, guid: 3b6abf2abd1cf5d45bce63bf37905447, type: 3}
+  isUnlocked: 0

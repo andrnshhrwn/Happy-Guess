@@ -3,33 +3,111 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    private Rigidbody2D body;
-    public string playerName = "Chriss";
-    [SerializeField] private float speed = 5f;
+    public InputSystem_Actions actions;
+    private Animator anim;
+
+    public float speed;
+    public float jumpForce;
+    public Transform groundCheckTransform;
+    public float groundCheckRadius;
+    public LayerMask groundLayer;
+    bool isGrounded;
+    float move;
+    SpriteRenderer spriteRenderer;
+    Rigidbody2D rb;
+    public CoinManager cm;
 
     private void Awake()
     {
-        body = GetComponent<Rigidbody2D>();
+        actions = new InputSystem_Actions();
+        anim = GetComponent<Animator>();
+    }
+    void OnEnable()
+    {
+        if (actions == null) actions = new InputSystem_Actions();
+
+        actions.Player.Enable();
+        actions.Player.Move.performed += Movement;
+        actions.Player.Jump.performed += Jumping;
+
+        actions.Player.Move.canceled += Movement;
+        actions.Player.Jump.canceled += Jumping;
+    }
+
+    void OnDisable()
+    {
+        if (actions != null)
+        {
+            actions.Player.Disable();
+            actions.Player.Move.performed -= Movement;
+            actions.Player.Jump.performed -= Jumping;
+
+            actions.Player.Move.canceled -= Movement;
+            actions.Player.Jump.canceled -= Jumping;
+        }
+    }
+
+    void Movement(InputAction.CallbackContext ctx)
+    {
+        move = ctx.ReadValue<Vector2>().x;
+        anim.SetBool("run", move != 0);
+    }
+
+    void Jumping(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed)
+        {
+            if (isGrounded)
+            {
+                rb.linearVelocityY = jumpForce;
+                isGrounded = false;
+                anim.SetBool("grounded", false);
+                anim.SetTrigger("jump");
+            }
+        }
     }
 
     private void Start()
     {
-        playerName = "Chris the Vilain";
-        Debug.Log(playerName + " - Start the game!");
+        rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        cm = GameObject.Find("GameManager").GetComponent<CoinManager>();
     }
 
     private void Update()
     {
-        float moveInput = 0;
-
-        if (Keyboard.current != null)
+        bool physicalCheck = Physics2D.OverlapCircle(groundCheckTransform.position, groundCheckRadius, groundLayer);
+        if (rb.linearVelocityY <= 0.1f)
         {
-            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) 
-                moveInput = -1f;
-            else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) 
-                moveInput = 1f;
+            isGrounded = physicalCheck;
         }
+        rb.linearVelocityX = move * speed;
+        if (move > 0) spriteRenderer.flipX = false;
+        else if (move < 0) spriteRenderer.flipX = true;
+        anim.SetBool("grounded", isGrounded);
+    }
 
-        body.linearVelocity = new Vector2(moveInput * speed, body.linearVelocity.y);
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(groundCheckTransform.position, groundCheckRadius);
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Coin"))
+        {
+            Destroy(collision.gameObject);
+
+            if (cm != null)
+            {
+                cm.AddCoin(1);
+            }
+            else
+            {
+                cm = GameObject.Find("GameManager").GetComponent<CoinManager>();
+                cm.AddCoin(1);
+            }
+        }
     }
 }
