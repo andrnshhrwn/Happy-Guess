@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using TMPro;
 
 public class MainMenuManager : MonoBehaviour
@@ -11,22 +10,37 @@ public class MainMenuManager : MonoBehaviour
 
   public void Start()
   {
+    // 1. Logika Registrasi Nama Bawaan Kamu
     if (PlayerPrefs.HasKey("PlayerName"))
     {
       if (registrationPanel != null)
+      {
         registrationPanel.SetActive(false);
+        SetMainMenuActive(true);
+      }
     }
     else
     {
       if (registrationPanel != null)
+      {
         registrationPanel.SetActive(true);
+        SetMainMenuActive(false);
+      }
     }
   }
 
   void Update()
   {
     int coins = PlayerPrefs.GetInt("TotalCoins", 0);
-    totalCoinText.text = coins.ToString();
+    if (coins == 0)
+    {
+      coins = 0;
+      totalCoinText.text = coins.ToString();
+    }
+    else
+    {
+      totalCoinText.text = coins.ToString();
+    }
   }
 
   public void Play()
@@ -39,7 +53,11 @@ public class MainMenuManager : MonoBehaviour
     else
     {
       Debug.LogWarning("Pemain harus mengisi nama sebelum bermain!");
-      if (registrationPanel != null) registrationPanel.SetActive(true);
+      if (registrationPanel != null)
+      {
+        registrationPanel.SetActive(true);
+        SetMainMenuActive(false);
+      }
     }
   }
 
