@@ -18,6 +18,7 @@ public class SettingsManager : MonoBehaviour
 
   void Start()
   {
+    Time.timeScale = 1f;
     // 1. Ambil data pengaturan audio yang tersimpan (Default: 1 = ON)
     bool isMusicOn = PlayerPrefs.GetInt("MusicEnabled", 1) == 1;
     bool isSoundOn = PlayerPrefs.GetInt("SoundEnabled", 1) == 1;
@@ -101,12 +102,14 @@ public class SettingsManager : MonoBehaviour
   // ================= LOGIKA TOMBOL RESTART & QUIT =================
   public void RestartLevel()
   {
+    Time.timeScale = 1f;
     string currentSceneName = SceneManager.GetActiveScene().name;
     SceneManager.LoadScene(currentSceneName);
   }
 
   public void QuitGame()
   {
+    Time.timeScale = 1f;
     if (SceneManager.GetActiveScene().name != "MainMenu")
     {
       SceneManager.LoadScene("MainMenu");

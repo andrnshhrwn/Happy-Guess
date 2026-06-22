@@ -158,7 +158,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.15606195, y: -0.0125207305}
+  m_Offset: {x: 0.15772553, y: -0.0125207305}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -168,7 +168,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.6474477, y: 1.663251}
+  m_Size: {x: 0.35798833, y: 1.663251}
   m_EdgeRadius: 0
 --- !u!114 &1883539683047340326
 MonoBehaviour:
@@ -182,14 +182,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af108dcf3e94cc443bfb653fb40128d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 4
-  jumpForce: 5.5
+  speed: 4.5
+  jumpForce: 6.6
   groundCheckTransform: {fileID: 825183074656035552}
-  groundCheckRadius: 0.33
+  groundCheckRadius: 0.17
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
   cm: {fileID: 0}
+  knockbackForce: 5
 --- !u!114 &5663450506226082093
 MonoBehaviour:
   m_ObjectHideFlags: 0
