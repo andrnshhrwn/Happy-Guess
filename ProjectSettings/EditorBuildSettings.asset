@@ -18,7 +18,10 @@ EditorBuildSettings:
     path: Assets/Scenes/Level3.unity
     guid: 081fc48c3bc131547af4e8ffe503e1ed
   - enabled: 1
-    path: Assets/Scenes/Level-copy.unity
-    guid: 2bcf0481c950c2147a10b8d44a9b005c
+    path: Assets/Scenes/Level4.unity
+    guid: d6437910d34dbde47bdc3ae54b5de470
+  - enabled: 1
+    path: Assets/Scenes/Level5.unity
+    guid: ea6e0f8279d32a0489920d2c735bf2cc
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

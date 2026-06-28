@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a036612d20d067c47a6d6c801e25f342
+guid: 56ba3127029f5e14ea97b47391a98374
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4254546529058001013
-    second: Summer4_0
+      213: 6759061782396531387
+    second: IMG_6710_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Summer4_0
+      name: IMG_6710_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 2304
-        height: 1296
+        width: 736
+        height: 1030
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5709fd0d68f2b0b30800000000000000
-      internalID: 4254546529058001013
+      spriteID: bb2f9aa41e20dcd50800000000000000
+      internalID: 6759061782396531387
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Summer4_0: 4254546529058001013
+      IMG_6710_0: 6759061782396531387
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

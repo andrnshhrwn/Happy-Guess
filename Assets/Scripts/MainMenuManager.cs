@@ -4,6 +4,7 @@ using TMPro;
 public class MainMenuManager : MonoBehaviour
 {
   public GameObject registrationPanel;
+  public GameObject faqPanel;
   public GameObject selectLevelPanel;
   public GameObject[] mainMenuButtons;
   public TextMeshProUGUI totalCoinText;
@@ -59,6 +60,18 @@ public class MainMenuManager : MonoBehaviour
         SetMainMenuActive(false);
       }
     }
+  }
+
+  public void openFAQ()
+  {
+    faqPanel.SetActive(true);
+    SetMainMenuActive(false);
+  }
+
+  public void closeFaq()
+  {
+    faqPanel.SetActive(false);
+    SetMainMenuActive(true);
   }
 
   public void closePanelLevel()
